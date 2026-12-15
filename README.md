@@ -11,7 +11,7 @@ Live site: <https://kaifan00.github.io/portfolio/> (available once GitHub Pages 
 - `script.js` — theme toggle, mobile menu, scroll reveals, footer year
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
 
-Design: editorial / award-site direction — oversized Space Grotesk type, Instrument Serif accents, DM Mono micro-labels, paper-and-ink palettes with an acid-lime accent, marquees, grain texture, scroll reveals and a trailing cursor. Fonts load from Google Fonts; system fallbacks are used if unavailable.
+Design: cinematic, interactive dark experience inspired by award-winning sites — intro loader, metallic Archivo Black display type, a draggable rotating 3D card carousel with a chrome orb, ambient particles, custom cursor, magnetic buttons, scroll parallax, count-up stats, and a pinned horizontal experience timeline. Fonts load from Google Fonts; system fallbacks are used if unavailable. Motion is reduced automatically for `prefers-reduced-motion` and touch devices use a swipeable timeline.
 
 The content is drawn from `Liaw_Kai_Fan_Resume.pdf`: professional summary, work history at Karuna Sarawak and PETRONAS Digital, skills, education (UNIMAS), certifications and contact details.
 

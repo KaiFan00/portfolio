@@ -1,189 +1,165 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Liaw Kai Fan — Software Engineer and Project Administrator based in Kuching, Sarawak, Malaysia."
-    />
-    <meta name="theme-color" content="#f4f1ea" />
-    <title>Liaw Kai Fan — Portfolio</title>
+    <meta name="description" content="Liaw Kai Fan — Software Engineer & Project Administrator. Selected work, experience and toolkit." />
+    <meta name="theme-color" content="#08080b" />
+    <title>LIAW KAI FAN — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👋</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
+    <!-- Intro -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-mark">KF</div>
+      <div class="loader-label">LOADING EXPERIENCE</div>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <div class="loader-count"><span id="loader-count">0</span>%</div>
+    </div>
+
+    <!-- Ambient layers -->
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="top">
       <nav class="nav container" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Liaw Kai Fan, back to top">
+        <a class="brand magnetic" href="#top" aria-label="Liaw Kai Fan, back to top">
           <span class="brand-mark">KF</span>
           <span class="brand-name">LIAW KAI FAN<span class="brand-dot">.</span></span>
         </a>
 
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-label="Open menu"
-          aria-controls="nav-menu"
-          aria-expanded="false"
-        >
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
           <span></span><span></span>
         </button>
 
         <ul class="nav-menu" id="nav-menu">
-          <li><a href="#about"><span>01</span> About</a></li>
-          <li><a href="#experience"><span>02</span> Experience</a></li>
-          <li><a href="#skills"><span>03</span> Skills</a></li>
-          <li><a href="#education"><span>04</span> Education</a></li>
-          <li><a href="#contact"><span>05</span> Contact</a></li>
-          <li class="nav-theme">
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
-              <span class="theme-icon" aria-hidden="true"></span>
-            </button>
-          </li>
+          <li><a href="#about"><span>01</span>ABOUT</a></li>
+          <li><a href="#experience"><span>02</span>EXPERIENCE</a></li>
+          <li><a href="#skills"><span>03</span>TOOLKIT</a></li>
+          <li><a href="#education"><span>04</span>BACKGROUND</a></li>
+          <li><a href="#contact"><span>05</span>CONTACT</a></li>
         </ul>
 
-        <span class="nav-status"><i></i> Available for work</span>
+        <a class="nav-cta magnetic" href="#contact">LET'S TALK <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" id="hero">
+        <div class="hero-backdrop" aria-hidden="true">KAI FAN</div>
+
         <div class="container hero-inner">
-          <div class="hero-meta">
-            <span>PORTFOLIO — 2026</span>
-            <span>KUCHING, SARAWAK · MALAYSIA</span>
-          </div>
+          <div class="hero-kicker" data-reveal><span class="pulse"></span> PORTFOLIO — 2026 <span class="sep">/</span> KUCHING, MALAYSIA</div>
 
-          <h1 class="hero-title" id="hero-title">
-            <span class="line"><span>Liaw Kai</span></span>
-            <span class="line"><span>Fan<span class="hero-dot">.</span></span></span>
-          </h1>
+          <h1 class="hero-title" data-reveal><span>LIAW KAI FAN</span><span class="dot">.</span></h1>
 
-          <div class="hero-bottom">
-            <div class="hero-role">
-              <span class="mono-label">[ WHAT I DO ]</span>
-              <p>Software Engineer <em>&amp;</em><br />Project Administrator</p>
+          <p class="hero-role" data-reveal>SOFTWARE ENGINEER <span>&</span> PROJECT ADMINISTRATOR</p>
+
+          <div class="stage" id="stage" aria-hidden="true">
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="orb">
+              <span class="orb-shine"></span>
+              <span class="orb-shade"></span>
             </div>
-
-            <div class="hero-intro">
-              <p>
-                I build thoughtful software and keep complex projects moving —
-                from first sketch to shipped, tested and handed over.
-              </p>
-              <a class="hero-link" href="#contact">
-                <span>Start a conversation</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
+            <div class="carousel" id="carousel">
+              <div class="c-card" style="--i:0; --c:#ff9c2b"><span class="c-num">01</span><span class="c-label">ENGINEER</span><span class="c-sub">build</span></div>
+              <div class="c-card" style="--i:1; --c:#8ab4ff"><span class="c-num">02</span><span class="c-label">DELIVER</span><span class="c-sub">ship</span></div>
+              <div class="c-card" style="--i:2; --c:#ff6f91"><span class="c-num">03</span><span class="c-label">TEST</span><span class="c-sub">verify</span></div>
+              <div class="c-card" style="--i:3; --c:#a6e3a1"><span class="c-num">04</span><span class="c-label">SCRUM</span><span class="c-sub">align</span></div>
+              <div class="c-card" style="--i:4; --c:#c4a7ff"><span class="c-num">05</span><span class="c-label">DATA</span><span class="c-sub">report</span></div>
+              <div class="c-card" style="--i:5; --c:#ffd166"><span class="c-num">06</span><span class="c-label">DESIGN</span><span class="c-sub">shape</span></div>
+              <div class="c-card" style="--i:6; --c:#7ee8fa"><span class="c-num">07</span><span class="c-label">GITHUB</span><span class="c-sub">version</span></div>
             </div>
           </div>
 
-          <div class="hero-scroll" aria-hidden="true">
-            <span>SCROLL</span><span class="scroll-line"></span>
+          <a class="hero-cta magnetic" href="#about" data-reveal>
+            <span class="cta-label">EXPLORE THE WORK</span>
+            <span class="cta-arrow" aria-hidden="true">↓</span>
+          </a>
+
+          <div class="hero-foot" data-reveal>
+            <span>DRAG THE ORBIT</span>
+            <span class="foot-line"></span>
+            <span>SCROLL TO CONTINUE</span>
           </div>
         </div>
       </section>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>BUILD <b>✳</b> TEST <b>✳</b> DELIVER <b>✳</b> COLLABORATE <b>✳</b> REPEAT <b>✳</b>&nbsp;</span>
-          <span>BUILD <b>✳</b> TEST <b>✳</b> DELIVER <b>✳</b> COLLABORATE <b>✳</b> REPEAT <b>✳</b>&nbsp;</span>
-        </div>
-      </div>
 
       <!-- About -->
       <section class="section" id="about">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index">01 / ABOUT</span>
-            <h2 class="display-heading">Turning ideas into <em>working</em> things.</h2>
+          <div class="section-head">
+            <span class="section-index" data-reveal>01 / ABOUT</span>
+            <h2 class="statement" data-reveal>Building software.<br /><em>Moving projects.</em></h2>
           </div>
 
           <div class="about-grid">
-            <div class="about-copy reveal">
-              <p class="lead">
-                I'm a software engineer with hands-on experience across web
-                development, quality assurance and project delivery.
-              </p>
-              <p>
-                I currently manage 30+ website projects — around 10 at once —
-                for SME and government clients, coordinating scope, timelines
-                and budgets with marketing, design and development teams.
-              </p>
-              <p>
-                Earlier, I developed and tested a disaster recovery system at
-                PETRONAS Digital on the OutSystems platform, and authored 20+
-                functional and design test cases per function. I'm a Scrum
-                Fundamentals Certified practitioner who enjoys both building
-                software and making delivery run smoothly.
-              </p>
+            <div class="about-copy" data-reveal>
+              <p class="lead">I work where engineering meets delivery — from the first line of code to the final handover.</p>
+              <p>I'm a software engineer with hands-on experience across web development, quality assurance and project delivery. I currently manage 30+ website projects — around 10 at once — for SME and government clients, coordinating scope, timelines and budgets with marketing, design and development teams.</p>
+              <p>Earlier, I developed and tested a disaster recovery system at PETRONAS Digital on the OutSystems platform, and authored 20+ functional and design test cases per function. I'm a Scrum Fundamentals Certified practitioner who enjoys both building software and making delivery run smoothly.</p>
             </div>
 
-            <div class="stats reveal">
-              <div class="stat"><strong>30+</strong><span>Website projects managed</span></div>
-              <div class="stat"><strong>10</strong><span>Projects running concurrently</span></div>
-              <div class="stat"><strong>3.80</strong><span>First-Class Honours CGPA</span></div>
-              <div class="stat"><strong>SFC</strong><span>Scrum Fundamentals Certified</span></div>
+            <div class="stats" data-reveal>
+              <div class="stat"><strong data-count="30" data-suffix="+">0</strong><span>WEBSITE PROJECTS MANAGED</span></div>
+              <div class="stat"><strong data-count="10">0</strong><span>CONCURRENT PROJECTS</span></div>
+              <div class="stat"><strong data-count="3.8" data-decimals="1">0</strong><span>FIRST-CLASS CGPA</span></div>
+              <div class="stat"><strong>SFC</strong><span>SCRUM CERTIFIED</span></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Experience -->
-      <section class="section section-panel" id="experience">
-        <div class="container">
-          <div class="section-head reveal">
+      <!-- Experience — pinned horizontal -->
+      <section class="exp-pin" id="experience">
+        <div class="exp-sticky">
+          <div class="container exp-head">
             <span class="section-index">02 / EXPERIENCE</span>
-            <h2 class="display-heading">Where I've <em>been.</em></h2>
+            <h2 class="section-title">THE <em>JOURNEY</em></h2>
+            <span class="exp-progress"><span id="exp-bar"></span></span>
           </div>
 
-          <div class="exp-list">
-            <article class="exp-row reveal">
-              <div class="exp-year">2025 <span>—</span> NOW</div>
-              <div class="exp-main">
-                <h3>Project Administrator</h3>
-                <p>Karuna Sarawak (Enterprise) Sdn. Bhd.</p>
-              </div>
-              <div class="exp-detail">
+          <div class="exp-viewport">
+            <div class="exp-track" id="exp-track">
+              <article class="exp-card">
+                <div class="exp-card-top"><span class="exp-no">01</span><span class="exp-year">2025 — PRESENT</span></div>
+                <h3>PROJECT<br />ADMINISTRATOR</h3>
+                <p class="exp-company">KARUNA SARAWAK (ENTERPRISE) SDN. BHD.</p>
                 <ul>
                   <li>Manage 30+ website projects (around 10 concurrent) spanning information, e-commerce and corporate sites for SME and government clients, controlling scope, timelines and budgets.</li>
                   <li>Coordinate an internal team of five across marketing, design and development in Asana, aligning priorities and managing delivery risks.</li>
                   <li>Own client communication and reporting, project scoping, documentation and status reporting throughout the delivery lifecycle.</li>
                   <li>Automate Asana workflows and apply AI tools to generate summaries and reports, supporting data analysis and continuous process improvement.</li>
                 </ul>
-              </div>
-              <span class="exp-arrow" aria-hidden="true">↗</span>
-            </article>
+                <span class="exp-ghost">01</span>
+              </article>
 
-            <article class="exp-row reveal">
-              <div class="exp-year">2023 <span>—</span> 2023</div>
-              <div class="exp-main">
-                <h3>Software Engineering Intern</h3>
-                <p>PETRONAS Digital Sdn. Bhd.</p>
-              </div>
-              <div class="exp-detail">
+              <article class="exp-card">
+                <div class="exp-card-top"><span class="exp-no">02</span><span class="exp-year">FEB — AUG 2023</span></div>
+                <h3>SOFTWARE<br />ENGINEERING INTERN</h3>
+                <p class="exp-company">PETRONAS DIGITAL SDN. BHD.</p>
                 <ul>
                   <li>Developed and tested a disaster recovery system on the OutSystems platform with a 10-person engineering team; the solution was deployed and handed over to internal users.</li>
                   <li>Authored and executed 20+ functional and design test cases per function depending on complexity, identifying input-validation defects.</li>
                   <li>Logged and tracked defects in Microsoft Azure DevOps for the project's QA team.</li>
                 </ul>
-              </div>
-              <span class="exp-arrow" aria-hidden="true">↗</span>
-            </article>
+                <span class="exp-ghost">02</span>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -191,106 +167,70 @@
       <!-- Skills -->
       <section class="section" id="skills">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index">03 / TOOLKIT</span>
-            <h2 class="display-heading">Things I use <em>well.</em></h2>
+          <div class="section-head">
+            <span class="section-index" data-reveal>03 / TOOLKIT</span>
+            <h2 class="statement" data-reveal>Tools of the <em>trade.</em></h2>
           </div>
 
           <div class="skills-grid">
-            <article class="skill-card reveal">
-              <span class="skill-num">01</span>
-              <h3>Project Delivery</h3>
-              <p>Asana · Azure DevOps · Scope / timeline / budget · Stakeholder coordination · Scrum</p>
-            </article>
-            <article class="skill-card reveal">
-              <span class="skill-num">02</span>
-              <h3>Development</h3>
-              <p>OutSystems · HTML · CSS · JavaScript · Java · PHP · Python · C / C++ · Git / GitHub · Firebase · Flutter</p>
-            </article>
-            <article class="skill-card reveal">
-              <span class="skill-num">03</span>
-              <h3>Quality Assurance</h3>
-              <p>Manual test execution · Functional &amp; design test cases · Defect logging · Azure DevOps tracking</p>
-            </article>
-            <article class="skill-card reveal">
-              <span class="skill-num">04</span>
-              <h3>Data &amp; Reporting</h3>
-              <p>Microsoft Excel · Google Sheets · Tableau · Power BI</p>
-            </article>
-            <article class="skill-card reveal">
-              <span class="skill-num">05</span>
-              <h3>Collaboration &amp; Design</h3>
-              <p>Microsoft Teams · Figma</p>
-            </article>
+            <article class="skill-card tilt" data-reveal><span class="skill-no">01</span><h3>Project Delivery</h3><p>Asana · Azure DevOps · Scope / timeline / budget · Stakeholder coordination · Scrum</p></article>
+            <article class="skill-card tilt" data-reveal><span class="skill-no">02</span><h3>Development</h3><p>OutSystems · HTML · CSS · JavaScript · Java · PHP · Python · C / C++ · Git / GitHub · Firebase · Flutter</p></article>
+            <article class="skill-card tilt" data-reveal><span class="skill-no">03</span><h3>Quality Assurance</h3><p>Manual test execution · Functional &amp; design test cases · Defect logging · Azure DevOps tracking</p></article>
+            <article class="skill-card tilt" data-reveal><span class="skill-no">04</span><h3>Data &amp; Reporting</h3><p>Microsoft Excel · Google Sheets · Tableau · Power BI</p></article>
+            <article class="skill-card tilt" data-reveal><span class="skill-no">05</span><h3>Collaboration &amp; Design</h3><p>Microsoft Teams · Figma</p></article>
           </div>
         </div>
       </section>
 
       <!-- Education -->
-      <section class="section section-panel" id="education">
+      <section class="section panel" id="education">
         <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index">04 / BACKGROUND</span>
-            <h2 class="display-heading">The <em>foundation.</em></h2>
+          <div class="section-head">
+            <span class="section-index" data-reveal>04 / BACKGROUND</span>
+            <h2 class="statement" data-reveal>Where it <em>began.</em></h2>
           </div>
 
           <div class="edu-grid">
-            <article class="edu-card reveal">
-              <span class="mono-label">DEGREE</span>
+            <article class="edu-card" data-reveal>
+              <span class="mini-label">DEGREE</span>
               <h3>Bachelor of Computer Science (Software Engineering) with Honours</h3>
-              <p class="edu-school">Universiti Malaysia Sarawak (UNIMAS)</p>
+              <p class="edu-school">UNIVERSITI MALAYSIA SARAWAK (UNIMAS)</p>
               <p class="edu-meta">First-Class Honours · CGPA 3.80 · 2020 — 2024</p>
             </article>
-
-            <article class="edu-card reveal">
-              <span class="mono-label">HONOURS</span>
+            <article class="edu-card" data-reveal>
+              <span class="mini-label">HONOURS</span>
               <ul class="cred-list">
                 <li>Dean's List recipient in all semesters of undergraduate studies</li>
                 <li>Scrum Fundamentals Certified (SFC), SCRUMstudy — 15 Dec 2022</li>
               </ul>
-              <span class="mono-label edu-sub">LANGUAGES</span>
-              <p class="edu-langs">Chinese <em>(native)</em> · English <em>(professional)</em> · Malay <em>(professional)</em></p>
+              <span class="mini-label edu-sub">LANGUAGES</span>
+              <p class="edu-meta">Chinese <em>(native)</em> · English <em>(professional)</em> · Malay <em>(professional)</em></p>
             </article>
           </div>
         </div>
       </section>
 
       <!-- Contact -->
-      <section class="section contact-section" id="contact">
+      <section class="contact" id="contact">
         <div class="container">
-          <span class="section-index reveal">05 / CONTACT</span>
-          <p class="contact-kicker reveal">Have something in mind?</p>
-          <h2 class="contact-title reveal">Let's <em>talk.</em></h2>
+          <span class="section-index" data-reveal>05 / CONTACT</span>
+          <p class="contact-kicker" data-reveal>HAVE SOMETHING IN MIND?</p>
+          <h2 class="contact-title" data-reveal>LET'S <em>TALK.</em></h2>
+          <a class="contact-email magnetic" href="mailto:kamilkf1120@gmail.com" data-reveal>KAMILKF1120@GMAIL.COM <span aria-hidden="true">↗</span></a>
 
-          <a class="contact-email reveal" href="mailto:kamilkf1120@gmail.com">
-            kamilkf1120@gmail.com <span aria-hidden="true">↗</span>
-          </a>
-
-          <div class="contact-links reveal">
-            <a href="https://www.linkedin.com/in/liaw-kai-fan-772998254" target="_blank" rel="noopener noreferrer">
-              <span class="mono-label">LINKEDIN</span><span>liaw-kai-fan-772998254 ↗</span>
-            </a>
-            <a href="tel:+601151101377">
-              <span class="mono-label">PHONE</span><span>011-5110 1377 ↗</span>
-            </a>
-            <a href="https://github.com/KaiFan00" target="_blank" rel="noopener noreferrer">
-              <span class="mono-label">GITHUB</span><span>@KaiFan00 ↗</span>
-            </a>
+          <div class="contact-links" data-reveal>
+            <a class="magnetic" href="https://www.linkedin.com/in/liaw-kai-fan-772998254" target="_blank" rel="noopener noreferrer"><span class="mini-label">LINKEDIN</span><span>liaw-kai-fan-772998254 ↗</span></a>
+            <a class="magnetic" href="tel:+601151101377"><span class="mini-label">PHONE</span><span>011-5110 1377 ↗</span></a>
+            <a class="magnetic" href="https://github.com/KaiFan00" target="_blank" rel="noopener noreferrer"><span class="mini-label">GITHUB</span><span>@KaiFan00 ↗</span></a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>LIAW KAI FAN — SOFTWARE ENGINEER — PORTFOLIO 2026 —&nbsp;</span>
-          <span>LIAW KAI FAN — SOFTWARE ENGINEER — PORTFOLIO 2026 —&nbsp;</span>
-        </div>
-      </div>
       <div class="container footer-inner">
-        <p>© <span id="year">2026</span> Liaw Kai Fan. Built with HTML, CSS &amp; JavaScript.</p>
-        <a href="#top">Back to top ↑</a>
+        <p>© <span id="year">2026</span> LIAW KAI FAN. BUILT WITH HTML, CSS &amp; JAVASCRIPT.</p>
+        <a class="magnetic" href="#top">BACK TO TOP ↑</a>
       </div>
     </footer>
   </body>
