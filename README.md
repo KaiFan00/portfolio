@@ -1,26 +1,28 @@
 # Portfolio
 
-A clean, responsive personal portfolio website built with plain HTML, CSS, and JavaScript — no build step, no dependencies.
+Personal portfolio site for **Liaw Kai Fan** — Software Engineer & Project Administrator based in Kuching, Sarawak, Malaysia. Built with plain HTML, CSS, and JavaScript — no build step, no dependencies.
 
 Live site: <https://kaifan00.github.io/portfolio/> (available once GitHub Pages is enabled)
 
 ## What's inside
 
-- `index.html` — semantic markup with Hero/About, Skills, and Contact sections
+- `index.html` — Hero, About, Experience, Skills, Education and Contact sections
 - `styles.css` — responsive styling, light/dark themes, and animations
 - `script.js` — theme toggle, mobile menu, scroll reveals, footer year
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
 
+The content is drawn from `Liaw_Kai_Fan_Resume.pdf`: professional summary, work history at Karuna Sarawak and PETRONAS Digital, skills, education (UNIMAS), certifications and contact details.
+
 ## Customize it
 
-1. **Name and bio** — edit the text in `index.html` (`Kai Fan` appears in the brand, hero, and footer).
-2. **Skills** — update the `.tags` lists in the Skills section.
-3. **Contact** — replace `hello@example.com` with your email and add your LinkedIn URL (currently `#`).
-4. **Colors** — change the CSS variables at the top of `styles.css` (`--accent`, `--accent-2`, etc.).
+- **Name / bio / sections** — edit `index.html`
+- **Skills** — update the `.tags` lists in the Skills section
+- **Contact** — email, LinkedIn, phone and GitHub links are in the Contact section
+- **Colors** — change the CSS variables at the top of `styles.css` (`--accent`, `--accent-2`, etc.)
 
 ## Run locally
 
-Just open `index.html` in a browser, or serve the folder:
+Open `index.html` in a browser, or serve the folder:
 
 ```bash
 # Python 3
