@@ -11,6 +11,8 @@ Live site: <https://kaifan00.github.io/portfolio/> (available once GitHub Pages 
 - `script.js` — theme toggle, mobile menu, scroll reveals, footer year
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
 
+Design: editorial / award-site direction — oversized Space Grotesk type, Instrument Serif accents, DM Mono micro-labels, paper-and-ink palettes with an acid-lime accent, marquees, grain texture, scroll reveals and a trailing cursor. Fonts load from Google Fonts; system fallbacks are used if unavailable.
+
 The content is drawn from `Liaw_Kai_Fan_Resume.pdf`: professional summary, work history at Karuna Sarawak and PETRONAS Digital, skills, education (UNIMAS), certifications and contact details.
 
 ## Customize it
