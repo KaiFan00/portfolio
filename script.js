@@ -67,6 +67,34 @@ const progressBar = document.getElementById("scroll-progress");
 const expPin = document.querySelector(".exp-pin");
 const expTrack = document.getElementById("exp-track");
 const expBar = document.getElementById("exp-bar");
+const expTabs = [...document.querySelectorAll(".exp-tab")];
+
+function setActiveExpTab(index) {
+  expTabs.forEach((tab, i) => {
+    tab.classList.toggle("is-active", i === index);
+    tab.setAttribute("aria-selected", String(i === index));
+  });
+}
+
+expTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const index = Number(tab.dataset.exp);
+    if (window.innerWidth > 900 && !reduceMotion) {
+      const travel = expPin.offsetHeight - window.innerHeight;
+      window.scrollTo({
+        top: expPin.offsetTop + (index / Math.max(expTabs.length - 1, 1)) * travel,
+        behavior: "smooth",
+      });
+    } else {
+      document.querySelector(`[data-exp-card="${index}"]`)?.scrollIntoView({
+        behavior: "smooth",
+        inline: "start",
+        block: "nearest",
+      });
+      setActiveExpTab(index);
+    }
+  });
+});
 
 function updateScroll() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -100,6 +128,7 @@ function updateScroll() {
     const maxX = Math.max(0, expTrack.scrollWidth - window.innerWidth);
     expTrack.style.transform = `translate3d(${-maxX * progress}px, 0, 0)`;
     if (expBar) expBar.style.width = `${progress * 100}%`;
+    setActiveExpTab(progress > 0.5 ? 1 : 0);
   }
 }
 
@@ -111,7 +140,13 @@ updateScroll();
    Reveal on scroll + active nav
    --------------------------------------------------------------- */
 const revealItems = document.querySelectorAll("[data-reveal]");
-const navLinks = [...document.querySelectorAll(".nav-menu a[href^='#']")];
+const navLinks = [...document.querySelectorAll(".nav-menu a[href^='#'], .section-rail a[href^='#']")];
+
+document.querySelectorAll("[data-stagger]").forEach((group) => {
+  group.querySelectorAll("[data-reveal]").forEach((item, index) => {
+    item.style.transitionDelay = `${index * 0.12}s`;
+  });
+});
 
 if ("IntersectionObserver" in window && !reduceMotion) {
   const revealObserver = new IntersectionObserver(
@@ -351,6 +386,121 @@ if (finePointer && !reduceMotion) {
     });
   });
 }
+
+/* ---------------------------------------------------------------
+   Scroll-lit About statement
+   --------------------------------------------------------------- */
+const statement = document.getElementById("about-statement");
+if (statement) {
+  function wrapWords(node) {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const fragment = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (/^\s+$/.test(part)) {
+            fragment.appendChild(document.createTextNode(part));
+          } else if (part) {
+            const span = document.createElement("span");
+            span.className = "word";
+            span.textContent = part;
+            fragment.appendChild(span);
+          }
+        });
+        child.replaceWith(fragment);
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR") {
+        wrapWords(child);
+      }
+    });
+  }
+  wrapWords(statement);
+  const words = [...statement.querySelectorAll(".word")];
+
+  function lightWords() {
+    const rect = statement.getBoundingClientRect();
+    const progress = clamp(
+      (window.innerHeight * 0.85 - rect.top) / (rect.height + window.innerHeight * 0.35),
+      0,
+      1
+    );
+    words.forEach((word, index) => {
+      word.classList.toggle("is-lit", index / words.length < progress);
+    });
+  }
+  window.addEventListener("scroll", lightWords, { passive: true });
+  window.addEventListener("resize", lightWords);
+  lightWords();
+}
+
+/* ---------------------------------------------------------------
+   Skills spotlight
+   --------------------------------------------------------------- */
+const skillRows = [...document.querySelectorAll(".skill-row")];
+const skillPanels = [...document.querySelectorAll(".spotlight-panel")];
+
+function setActiveSkill(index) {
+  skillRows.forEach((row, i) => {
+    row.classList.toggle("is-active", i === index);
+    row.setAttribute("aria-selected", String(i === index));
+  });
+  skillPanels.forEach((panel, i) => panel.classList.toggle("is-active", i === index));
+}
+
+skillRows.forEach((row, index) => {
+  row.addEventListener("click", () => setActiveSkill(index));
+  row.addEventListener("focus", () => setActiveSkill(index));
+  if (finePointer) row.addEventListener("mouseenter", () => setActiveSkill(index));
+});
+
+/* ---------------------------------------------------------------
+   Copy email + live Kuching time + contact glow
+   --------------------------------------------------------------- */
+const copyButton = document.getElementById("copy-email");
+const copyLabel = document.getElementById("copy-label");
+let copyTimer;
+
+copyButton?.addEventListener("click", async () => {
+  const email = copyButton.dataset.email;
+  try {
+    await navigator.clipboard.writeText(email);
+  } catch {
+    const helper = document.createElement("textarea");
+    helper.value = email;
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
+  }
+  copyButton.classList.add("is-copied");
+  if (copyLabel) copyLabel.textContent = "COPIED ✓";
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => {
+    copyButton.classList.remove("is-copied");
+    if (copyLabel) copyLabel.textContent = "EMAIL";
+  }, 2200);
+});
+
+const timeEl = document.getElementById("kuching-time");
+function updateKuchingTime() {
+  if (!timeEl) return;
+  timeEl.textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kuching",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date());
+}
+updateKuchingTime();
+setInterval(updateKuchingTime, 30000);
+
+document.querySelectorAll(".glow-card").forEach((card) => {
+  card.addEventListener("mousemove", (event) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  });
+});
 
 /* ---------------------------------------------------------------
    Footer year

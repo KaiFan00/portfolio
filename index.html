@@ -60,6 +60,15 @@
       </nav>
     </header>
 
+    <!-- Right-hand section index -->
+    <nav class="section-rail" id="section-rail" aria-label="Section index">
+      <a href="#about" data-rail="about"><i></i><span>ABOUT</span></a>
+      <a href="#experience" data-rail="experience"><i></i><span>EXPERIENCE</span></a>
+      <a href="#skills" data-rail="skills"><i></i><span>TOOLKIT</span></a>
+      <a href="#education" data-rail="education"><i></i><span>BACKGROUND</span></a>
+      <a href="#contact" data-rail="contact"><i></i><span>CONTACT</span></a>
+    </nav>
+
     <main id="main">
       <!-- Hero -->
       <section class="hero" id="hero">
@@ -110,10 +119,11 @@
         <div class="container">
           <div class="section-head">
             <span class="section-index" data-reveal>01 / ABOUT</span>
-            <h2 class="statement" data-reveal>Building software.<br /><em>Moving projects.</em></h2>
+            <h2 class="statement scroll-statement" id="about-statement" data-reveal>Building software.<br /><em>Moving projects.</em></h2>
+            <p class="statement-hint" data-reveal><span class="hint-dot"></span> SCROLL TO REVEAL</p>
           </div>
 
-          <div class="about-grid">
+          <div class="about-grid" data-stagger>
             <div class="about-copy" data-reveal>
               <p class="lead">I work where engineering meets delivery — from the first line of code to the final handover.</p>
               <p>I'm a software engineer with hands-on experience across web development, quality assurance and project delivery. I currently manage 30+ website projects — around 10 at once — for SME and government clients, coordinating scope, timelines and budgets with marketing, design and development teams.</p>
@@ -121,10 +131,10 @@
             </div>
 
             <div class="stats" data-reveal>
-              <div class="stat"><strong data-count="30" data-suffix="+">0</strong><span>WEBSITE PROJECTS MANAGED</span></div>
-              <div class="stat"><strong data-count="10">0</strong><span>CONCURRENT PROJECTS</span></div>
-              <div class="stat"><strong data-count="3.8" data-decimals="1">0</strong><span>FIRST-CLASS CGPA</span></div>
-              <div class="stat"><strong>SFC</strong><span>SCRUM CERTIFIED</span></div>
+              <div class="stat"><strong data-count="30" data-suffix="+">0</strong><span>WEBSITE PROJECTS MANAGED</span><i class="stat-bar" style="--fill:100%"></i></div>
+              <div class="stat"><strong data-count="10">0</strong><span>CONCURRENT PROJECTS</span><i class="stat-bar" style="--fill:78%"></i></div>
+              <div class="stat"><strong data-count="3.8" data-decimals="1">0</strong><span>FIRST-CLASS CGPA</span><i class="stat-bar" style="--fill:95%"></i></div>
+              <div class="stat"><strong>SFC</strong><span>SCRUM CERTIFIED</span><i class="stat-bar" style="--fill:88%"></i></div>
             </div>
           </div>
         </div>
@@ -134,14 +144,22 @@
       <section class="exp-pin" id="experience">
         <div class="exp-sticky">
           <div class="container exp-head">
-            <span class="section-index">02 / EXPERIENCE</span>
-            <h2 class="section-title">THE <em>JOURNEY</em></h2>
-            <span class="exp-progress"><span id="exp-bar"></span></span>
+            <div>
+              <span class="section-index">02 / EXPERIENCE</span>
+              <h2 class="section-title">THE <em>JOURNEY</em></h2>
+            </div>
+            <div class="exp-controls">
+              <div class="exp-tabs" role="tablist" aria-label="Experience roles">
+                <button class="exp-tab is-active" data-exp="0" role="tab" aria-selected="true">01 <span>PROJECT ADMINISTRATOR</span></button>
+                <button class="exp-tab" data-exp="1" role="tab" aria-selected="false">02 <span>ENGINEERING INTERN</span></button>
+              </div>
+              <div class="exp-progress"><span id="exp-bar"></span></div>
+            </div>
           </div>
 
           <div class="exp-viewport">
             <div class="exp-track" id="exp-track">
-              <article class="exp-card">
+              <article class="exp-card" data-exp-card="0">
                 <div class="exp-card-top"><span class="exp-no">01</span><span class="exp-year">2025 — PRESENT</span></div>
                 <h3>PROJECT<br />ADMINISTRATOR</h3>
                 <p class="exp-company">KARUNA SARAWAK (ENTERPRISE) SDN. BHD.</p>
@@ -154,7 +172,7 @@
                 <span class="exp-ghost">01</span>
               </article>
 
-              <article class="exp-card">
+              <article class="exp-card" data-exp-card="1">
                 <div class="exp-card-top"><span class="exp-no">02</span><span class="exp-year">FEB — AUG 2023</span></div>
                 <h3>SOFTWARE<br />ENGINEERING INTERN</h3>
                 <p class="exp-company">PETRONAS DIGITAL SDN. BHD.</p>
@@ -170,23 +188,76 @@
         </div>
       </section>
 
-      <!-- Skills -->
+      <!-- Skills — interactive spotlight -->
       <section class="section" id="skills">
         <div class="container">
           <div class="section-head">
             <span class="section-index" data-reveal>03 / TOOLKIT</span>
             <h2 class="statement" data-reveal>Tools of the <em>trade.</em></h2>
+            <p class="statement-hint" data-reveal><span class="hint-dot"></span> SELECT A CATEGORY</p>
           </div>
 
-          <div class="skills-grid">
-            <article class="skill-card tilt" data-reveal><span class="skill-no">01</span><h3>Project Delivery</h3><p>Asana · Azure DevOps · Scope / timeline / budget · Stakeholder coordination · Scrum</p></article>
-            <article class="skill-card tilt" data-reveal><span class="skill-no">02</span><h3>Development</h3><p>OutSystems · HTML · CSS · JavaScript · Java · PHP · Python · C / C++ · Git / GitHub · Firebase · Flutter</p></article>
-            <article class="skill-card tilt" data-reveal><span class="skill-no">03</span><h3>Quality Assurance</h3><p>Manual test execution · Functional &amp; design test cases · Defect logging · Azure DevOps tracking</p></article>
-            <article class="skill-card tilt" data-reveal><span class="skill-no">04</span><h3>Data &amp; Reporting</h3><p>Microsoft Excel · Google Sheets · Tableau · Power BI</p></article>
-            <article class="skill-card tilt" data-reveal><span class="skill-no">05</span><h3>Collaboration &amp; Design</h3><p>Microsoft Teams · Figma</p></article>
+          <div class="skills-interactive" data-reveal>
+            <div class="skill-list" role="tablist" aria-label="Skill categories">
+              <button class="skill-row is-active" data-skill="0" role="tab" aria-selected="true">
+                <span class="skill-no">01</span><span class="skill-title">Project Delivery</span><span class="skill-count">05</span><span class="skill-toggle" aria-hidden="true">+</span>
+              </button>
+              <button class="skill-row" data-skill="1" role="tab" aria-selected="false">
+                <span class="skill-no">02</span><span class="skill-title">Development</span><span class="skill-count">11</span><span class="skill-toggle" aria-hidden="true">+</span>
+              </button>
+              <button class="skill-row" data-skill="2" role="tab" aria-selected="false">
+                <span class="skill-no">03</span><span class="skill-title">Quality Assurance</span><span class="skill-count">04</span><span class="skill-toggle" aria-hidden="true">+</span>
+              </button>
+              <button class="skill-row" data-skill="3" role="tab" aria-selected="false">
+                <span class="skill-no">04</span><span class="skill-title">Data &amp; Reporting</span><span class="skill-count">04</span><span class="skill-toggle" aria-hidden="true">+</span>
+              </button>
+              <button class="skill-row" data-skill="4" role="tab" aria-selected="false">
+                <span class="skill-no">05</span><span class="skill-title">Collaboration &amp; Design</span><span class="skill-count">02</span><span class="skill-toggle" aria-hidden="true">+</span>
+              </button>
+            </div>
+
+            <div class="skill-spotlight" aria-live="polite">
+              <div class="spotlight-panel is-active" data-panel="0">
+                <span class="mini-label">01 / PROJECT DELIVERY</span>
+                <div class="chip-field">
+                  <span>Asana</span><span>Microsoft Azure DevOps</span><span>Scope / timeline / budget</span><span>Stakeholder coordination</span><span>Scrum</span>
+                </div>
+              </div>
+              <div class="spotlight-panel" data-panel="1">
+                <span class="mini-label">02 / DEVELOPMENT</span>
+                <div class="chip-field">
+                  <span>OutSystems</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Java</span><span>PHP</span><span>Python</span><span>C / C++</span><span>Git / GitHub</span><span>Firebase</span><span>Flutter</span>
+                </div>
+              </div>
+              <div class="spotlight-panel" data-panel="2">
+                <span class="mini-label">03 / QUALITY ASSURANCE</span>
+                <div class="chip-field">
+                  <span>Manual test execution</span><span>Functional &amp; design test cases</span><span>Defect logging</span><span>Azure DevOps tracking</span>
+                </div>
+              </div>
+              <div class="spotlight-panel" data-panel="3">
+                <span class="mini-label">04 / DATA &amp; REPORTING</span>
+                <div class="chip-field">
+                  <span>Microsoft Excel</span><span>Google Sheets</span><span>Tableau</span><span>Power BI</span>
+                </div>
+              </div>
+              <div class="spotlight-panel" data-panel="4">
+                <span class="mini-label">05 / COLLABORATION &amp; DESIGN</span>
+                <div class="chip-field">
+                  <span>Microsoft Teams</span><span>Figma</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>OUTSYSTEMS <b>✳</b> ASANA <b>✳</b> JAVASCRIPT <b>✳</b> AZURE DEVOPS <b>✳</b> PYTHON <b>✳</b> FIGMA <b>✳</b> SCRUM <b>✳</b>&nbsp;</span>
+          <span>OUTSYSTEMS <b>✳</b> ASANA <b>✳</b> JAVASCRIPT <b>✳</b> AZURE DEVOPS <b>✳</b> PYTHON <b>✳</b> FIGMA <b>✳</b> SCRUM <b>✳</b>&nbsp;</span>
+        </div>
+      </div>
 
       <!-- Education -->
       <section class="section panel" id="education">
@@ -196,21 +267,35 @@
             <h2 class="statement" data-reveal>Where it <em>began.</em></h2>
           </div>
 
-          <div class="edu-grid">
-            <article class="edu-card" data-reveal>
-              <span class="mini-label">DEGREE</span>
+          <div class="edu-grid" data-stagger>
+            <article class="edu-card tilt" data-reveal>
+              <div class="edu-top">
+                <span class="mini-label">DEGREE</span>
+                <div class="cgpa-gauge" aria-label="CGPA 3.80 out of 4.00">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="gauge-track" cx="50" cy="50" r="42"></circle>
+                    <circle class="gauge-fill" cx="50" cy="50" r="42" style="--gauge: 95%"></circle>
+                  </svg>
+                  <span class="gauge-value">3.80</span>
+                </div>
+              </div>
               <h3>Bachelor of Computer Science (Software Engineering) with Honours</h3>
               <p class="edu-school">UNIVERSITI MALAYSIA SARAWAK (UNIMAS)</p>
               <p class="edu-meta">First-Class Honours · CGPA 3.80 · 2020 — 2024</p>
             </article>
-            <article class="edu-card" data-reveal>
-              <span class="mini-label">HONOURS</span>
+
+            <article class="edu-card tilt" data-reveal>
+              <span class="mini-label">HONOURS &amp; CERTIFICATIONS</span>
               <ul class="cred-list">
-                <li>Dean's List recipient in all semesters of undergraduate studies</li>
-                <li>Scrum Fundamentals Certified (SFC), SCRUMstudy — 15 Dec 2022</li>
+                <li><strong>Dean's List</strong><span>Recipient in all semesters of undergraduate studies</span></li>
+                <li><strong>Scrum Fundamentals Certified</strong><span>SCRUMstudy · 15 Dec 2022</span></li>
               </ul>
               <span class="mini-label edu-sub">LANGUAGES</span>
-              <p class="edu-meta">Chinese <em>(native)</em> · English <em>(professional)</em> · Malay <em>(professional)</em></p>
+              <div class="lang-chips">
+                <span>Chinese <em>native</em></span>
+                <span>English <em>professional</em></span>
+                <span>Malay <em>professional</em></span>
+              </div>
             </article>
           </div>
         </div>
@@ -222,13 +307,19 @@
           <span class="section-index" data-reveal>05 / CONTACT</span>
           <p class="contact-kicker" data-reveal>HAVE SOMETHING IN MIND?</p>
           <h2 class="contact-title" data-reveal>LET'S <em>TALK.</em></h2>
-          <a class="contact-email magnetic" href="mailto:kamilkf1120@gmail.com" data-reveal>KAMILKF1120@GMAIL.COM <span aria-hidden="true">↗</span></a>
+
+          <div class="contact-email-row" data-reveal>
+            <a class="contact-email magnetic" href="mailto:kamilkf1120@gmail.com">KAMILKF1120@GMAIL.COM <span aria-hidden="true">↗</span></a>
+            <button class="copy-btn magnetic" id="copy-email" data-email="kamilkf1120@gmail.com" aria-label="Copy email address">COPY <span id="copy-label">EMAIL</span></button>
+          </div>
 
           <div class="contact-links" data-reveal>
-            <a class="magnetic" href="https://www.linkedin.com/in/liaw-kai-fan-772998254" target="_blank" rel="noopener noreferrer"><span class="mini-label">LINKEDIN</span><span>liaw-kai-fan-772998254 ↗</span></a>
-            <a class="magnetic" href="tel:+601151101377"><span class="mini-label">PHONE</span><span>011-5110 1377 ↗</span></a>
-            <a class="magnetic" href="https://github.com/KaiFan00" target="_blank" rel="noopener noreferrer"><span class="mini-label">GITHUB</span><span>@KaiFan00 ↗</span></a>
+            <a class="glow-card magnetic" href="https://www.linkedin.com/in/liaw-kai-fan-772998254" target="_blank" rel="noopener noreferrer"><span class="mini-label">LINKEDIN</span><span>liaw-kai-fan-772998254 ↗</span></a>
+            <a class="glow-card magnetic" href="tel:+601151101377"><span class="mini-label">PHONE</span><span>011-5110 1377 ↗</span></a>
+            <a class="glow-card magnetic" href="https://github.com/KaiFan00" target="_blank" rel="noopener noreferrer"><span class="mini-label">GITHUB</span><span>@KaiFan00 ↗</span></a>
           </div>
+
+          <p class="local-time" data-reveal><span class="pulse"></span> LOCAL TIME IN KUCHING <strong id="kuching-time">--:--</strong></p>
         </div>
       </section>
     </main>

@@ -11,7 +11,17 @@ Live site: <https://kaifan00.github.io/portfolio/> (available once GitHub Pages 
 - `script.js` — theme toggle, mobile menu, scroll reveals, footer year
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
 
-Design: cinematic, interactive dark experience inspired by award-winning sites — intro loader, metallic Archivo Black display type, a real-time Three.js chrome torus knot with studio reflections and floating dust (`scene.js`, vendored in `vendor/`), surrounded by a draggable 3D card carousel, ambient particles, custom cursor, magnetic buttons, scroll parallax, count-up stats, and a pinned horizontal experience timeline. Google Fonts load with system fallbacks. If WebGL is unavailable, a CSS chrome orb replaces the 3D scene; `prefers-reduced-motion` renders a static frame, and touch devices use a swipeable timeline.
+Design: cinematic, interactive dark experience inspired by award-winning sites, with interaction in every section:
+
+- **Hero** — intro loader, metallic Archivo Black type, real-time Three.js chrome torus knot with studio reflections and dust (`scene.js`, vendored in `vendor/`), draggable 3D card carousel, scroll parallax
+- **About** — scroll-lit statement, count-up stats with animated bars
+- **Experience** — pinned horizontal timeline with role tabs and progress bar (swipeable on touch)
+- **Toolkit** — interactive category list + tool spotlight, plus a scrolling tech marquee
+- **Background** — animated CGPA gauge, structured honours and language chips
+- **Contact** — one-click copy email, cursor-glow links, live Kuching clock
+- **Global** — numbered top nav, right-hand section rail, scroll progress, custom cursor, magnetic buttons
+
+Google Fonts load with system fallbacks. If WebGL is unavailable, a CSS chrome orb replaces the 3D scene; `prefers-reduced-motion` renders a static frame and disables motion effects.
 
 The content is drawn from `Liaw_Kai_Fan_Resume.pdf`: professional summary, work history at Karuna Sarawak and PETRONAS Digital, skills, education (UNIMAS), certifications and contact details.
 
