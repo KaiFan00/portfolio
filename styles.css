@@ -241,6 +241,22 @@ em {
   position: relative; width: min(820px, 92vw); height: clamp(300px, 44vh, 480px);
   margin: .5rem auto 0; perspective: 1200px; transform-style: preserve-3d;
 }
+#webgl {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 10; pointer-events: none;
+}
+body.webgl-ready .orb { display: none; }
+.stage-badge {
+  position: absolute; left: 0; bottom: 1.2rem; z-index: 12;
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-mono); font-size: .56rem; letter-spacing: .18em;
+  color: var(--muted); opacity: 0; transition: opacity .6s ease .4s;
+}
+body.webgl-ready .stage-badge { opacity: 1; }
+.stage-badge i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
 .orb {
   position: absolute; left: 50%; top: 50%; width: clamp(150px, 22vw, 270px);
   aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; z-index: 3;
@@ -293,7 +309,7 @@ em {
   background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.02));
   border: 1px solid rgba(255,255,255,.16); border-top-color: var(--c);
   box-shadow: 0 24px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
-  backdrop-filter: blur(6px); overflow: hidden;
+  overflow: hidden;
   backface-visibility: hidden;
 }
 .c-card::after {

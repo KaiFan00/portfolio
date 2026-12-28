@@ -11,7 +11,7 @@ Live site: <https://kaifan00.github.io/portfolio/> (available once GitHub Pages 
 - `script.js` — theme toggle, mobile menu, scroll reveals, footer year
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
 
-Design: cinematic, interactive dark experience inspired by award-winning sites — intro loader, metallic Archivo Black display type, a draggable rotating 3D card carousel with a chrome orb, ambient particles, custom cursor, magnetic buttons, scroll parallax, count-up stats, and a pinned horizontal experience timeline. Fonts load from Google Fonts; system fallbacks are used if unavailable. Motion is reduced automatically for `prefers-reduced-motion` and touch devices use a swipeable timeline.
+Design: cinematic, interactive dark experience inspired by award-winning sites — intro loader, metallic Archivo Black display type, a real-time Three.js chrome torus knot with studio reflections and floating dust (`scene.js`, vendored in `vendor/`), surrounded by a draggable 3D card carousel, ambient particles, custom cursor, magnetic buttons, scroll parallax, count-up stats, and a pinned horizontal experience timeline. Google Fonts load with system fallbacks. If WebGL is unavailable, a CSS chrome orb replaces the 3D scene; `prefers-reduced-motion` renders a static frame, and touch devices use a swipeable timeline.
 
 The content is drawn from `Liaw_Kai_Fan_Resume.pdf`: professional summary, work history at Karuna Sarawak and PETRONAS Digital, skills, education (UNIMAS), certifications and contact details.
 
