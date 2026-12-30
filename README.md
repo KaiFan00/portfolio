@@ -1,36 +1,35 @@
 # Portfolio
 
-Personal portfolio site for **Liaw Kai Fan** — Software Engineer & Project Administrator based in Kuching, Sarawak, Malaysia. Built with plain HTML, CSS, and JavaScript — no build step, no dependencies.
+Personal portfolio site for **Liaw Kai Fan** — Software Engineer based in Kuching, Sarawak, Malaysia. Built with plain HTML, CSS, and JavaScript — no build step, no external runtime dependencies.
 
-Live site: <https://kaifan00.github.io/portfolio/> (available once GitHub Pages is enabled)
+Live site: <https://kaifan00.github.io/portfolio/>
 
 ## What's inside
 
-- `index.html` — Hero, About, Experience, Skills, Education and Contact sections
-- `styles.css` — responsive styling, light/dark themes, and animations
-- `script.js` — theme toggle, mobile menu, scroll reveals, footer year
+- `index.html` — Hero, About, Toolkit and Contact sections
+- `styles.css` — responsive styling and animations
+- `script.js` — interactions, single animation loop, navigation, reveals
+- `scene.js` + `vendor/` — Three.js r187 (vendored locally) for the WebGL hero
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
 
-Design: cinematic, interactive dark experience inspired by award-winning sites, with interaction in every section:
+The site is a showcase, not a CV — work history, education, certifications and languages live on the resume instead.
 
-- **Hero** — intro loader, metallic Archivo Black type, real-time Three.js chrome torus knot with studio reflections and dust (`scene.js`, vendored in `vendor/`), draggable 3D card carousel, scroll parallax
-- **About** — scroll-lit statement, count-up stats with animated bars
-- **Experience** — pinned horizontal timeline with role tabs and progress bar (swipeable on touch)
-- **Toolkit** — interactive category list + tool spotlight, plus a scrolling tech marquee
-- **Background** — animated CGPA gauge, structured honours and language chips
+## Design & interactions
+
+- **Hero** — intro loader, metallic type, real-time Three.js chrome torus knot with studio reflections and dust, draggable 3D card carousel, scroll parallax
+- **About** — short intro with a scroll-lit statement
+- **Toolkit** — interactive category list + tool spotlight, plus a tech marquee
 - **Contact** — one-click copy email, cursor-glow links, live Kuching clock
 - **Global** — numbered top nav, right-hand section rail, scroll progress, custom cursor, magnetic buttons
 
-Google Fonts load with system fallbacks. If WebGL is unavailable, a CSS chrome orb replaces the 3D scene; `prefers-reduced-motion` renders a static frame and disables motion effects.
-
-The content is drawn from `Liaw_Kai_Fan_Resume.pdf`: professional summary, work history at Karuna Sarawak and PETRONAS Digital, skills, education (UNIMAS), certifications and contact details.
+Google Fonts load with system fallbacks. If WebGL is unavailable, a CSS chrome orb replaces the 3D scene. `prefers-reduced-motion` disables motion effects. The hero's WebGL and particle loops pause automatically when scrolled out of view or when the tab is hidden.
 
 ## Customize it
 
 - **Name / bio / sections** — edit `index.html`
-- **Skills** — update the `.tags` lists in the Skills section
-- **Contact** — email, LinkedIn, phone and GitHub links are in the Contact section
-- **Colors** — change the CSS variables at the top of `styles.css` (`--accent`, `--accent-2`, etc.)
+- **Skills** — update the `.spotlight-panel` chip lists in the Toolkit section
+- **Contact** — email, LinkedIn and GitHub links are in the Contact section
+- **Colors** — change the CSS variables at the top of `styles.css` (`--accent`, `--chrome`, etc.)
 
 ## Run locally
 
@@ -45,9 +44,4 @@ Then visit <http://localhost:8000>.
 
 ## Deploy to GitHub Pages
 
-1. In this repo, go to **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Push to `main` (or re-run the workflow). The site will be published to
-   `https://<username>.github.io/portfolio/`.
-
-The included workflow deploys automatically on every push to `main`.
+Push to `main` — `.github/workflows/deploy.yml` publishes automatically. Pages source must be set to **GitHub Actions** in Settings → Pages.

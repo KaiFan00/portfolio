@@ -18,7 +18,7 @@ if (stage && canvas) {
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
 
@@ -37,7 +37,7 @@ if (stage && canvas) {
     scene.add(group);
 
     const knot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.0, 0.33, 220, 32, 2, 3),
+      new THREE.TorusKnotGeometry(1.0, 0.33, 160, 24, 2, 3),
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
         metalness: 1,
@@ -76,7 +76,7 @@ if (stage && canvas) {
     scene.add(orbitTwo);
 
     // Floating dust
-    const count = 420;
+    const count = 260;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const radius = 2.4 + Math.random() * 3.6;
@@ -181,12 +181,21 @@ if (stage && canvas) {
       renderer.render(scene, camera);
     }
 
+    let heroVisible = true;
+    const heroSection = document.getElementById("hero");
+    if (heroSection && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        ([entry]) => { heroVisible = entry.isIntersecting; },
+        { threshold: 0 }
+      ).observe(heroSection);
+    }
+
     onScroll();
     animate();
     if (!reduceMotion) {
       window.addEventListener("scroll", onScroll, { passive: true });
       function loop() {
-        animate();
+        if (heroVisible && !document.hidden) animate();
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
